@@ -261,8 +261,7 @@ pre {
   border: 1px solid var(--border-color);
   border-radius: 12px;
   overflow-x: auto;
-  white-space: pre-wrap;
-  overflow-wrap: break-word;
+  white-space: pre;
 }
 
 pre > code {
