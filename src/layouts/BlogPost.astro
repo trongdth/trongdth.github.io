@@ -11,8 +11,8 @@ import AdPlaceholder from '../components/AdPlaceholder.astro';
 import SocialShare from '../components/SocialShare.astro';
 import Comments from '../components/Comments';
 import SchemaOrg from '../components/SchemaOrg.astro';
-import CategoryBadge from '../components/CategoryBadge.astro';
-import type { BlogCategory } from '../consts';
+import Icon from '../components/Icon.astro';
+import { BLOG_CATEGORY_LABELS, type BlogCategory } from '../consts';
 import {
 	buildBlogPostingSchema,
 	buildBreadcrumbSchema,
@@ -73,52 +73,52 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 	<body>
 		<Header />
 		<main>
-			<article class="blog-article">
-				<div class="hero-image">
+			<article class="post">
+				<a href="/blog" class="back"><Icon name="chevron-left" size={16} />All posts</a>
+
+				<header class="post-header">
+					<p class="meta">
+						<FormattedDate date={pubDate} />
+						{updatedDate && (
+							<span> · Updated <FormattedDate date={updatedDate} /></span>
+						)}
+					</p>
+					<h1 class="headline-gradient">{title}</h1>
+					<p class="description">{description}</p>
+					<SocialShare title={title} url={Astro.url.href} />
+				</header>
+
+				<div class="post-hero">
 					{heroImage ? (
-						<Image width={1020} height={510} src={heroImage} alt={title} />
+						<Image src={heroImage} alt={title} width={1280} widths={[640, 960, 1280]} sizes="(max-width: 1024px) 100vw, 1024px" loading="eager" />
 					) : (
 						<BlogPlaceholder title={title} variant="hero" />
 					)}
 				</div>
-				<div class="article-header">
-					<div class="article-meta">
-						<FormattedDate date={pubDate} />
-						{updatedDate && (
-							<span class="updated">
-								(Updated: <FormattedDate date={updatedDate} />)
-							</span>
-						)}
-					</div>
-					<h1>{title}</h1>
-					<p class="description">{description}</p>
-					<SocialShare title={title} url={Astro.url.href} />
-				</div>
-				<!-- Ad: In-article ad before content -->
-				<AdPlaceholder format="in-article" label="Ad - In Article" />
-				<div class="article-content">
+
+				<AdPlaceholder format="in-article" label="Ad slot: in article" />
+
+				<div class="prose article-content">
 					<slot />
 				</div>
-				<!-- Ad: Rectangle ad after content -->
-				<AdPlaceholder format="rectangle" label="Ad - After Content" />
-				
+
+				<AdPlaceholder format="rectangle" label="Ad slot: after content" />
+
 				{categories && categories.length > 0 && (
-					<div class="post-categories">
-						<h4>Categories:</h4>
-						<div class="category-badges">
-							{categories.map((cat: string) => (
-								<CategoryBadge category={cat as BlogCategory} />
-							))}
-						</div>
-					</div>
+					<nav class="post-categories" aria-label="Post categories">
+						{categories.map((cat: string) => (
+							<a href={`/blog/category/${cat}`} class="pill">
+								{BLOG_CATEGORY_LABELS[cat as BlogCategory] ?? cat}
+							</a>
+						))}
+					</nav>
 				)}
 
 				<SubscribeForm />
-				<Comments client:visible postId={Astro.url.pathname} />
+				<div class="comments">
+					<Comments client:visible postId={Astro.url.pathname} />
+				</div>
 			</article>
-			<div class="back-link">
-				<a href="/blog">← Back to Blog</a>
-			</div>
 		</main>
 		<Footer />
 		<script>
@@ -142,201 +142,105 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 </html>
 
 <style>
-	.blog-article {
-		padding-top: 2em;
+	.post {
+		padding-top: clamp(1.5rem, 4vw, 2.5rem);
 	}
 
-	.hero-image {
-		margin-bottom: 2em;
+	.back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		color: var(--color-fg-muted);
+		transition: color var(--dur) var(--ease-out);
 	}
 
-	.hero-image img {
-		width: 100%;
-		height: auto;
-		border-radius: 16px;
-		box-shadow: var(--shadow-lg);
+	.back:hover {
+		color: var(--color-fg);
 	}
 
-	.article-header {
+	.post-header {
+		max-width: 52rem;
+		margin: clamp(2rem, 5vw, 3.5rem) auto clamp(2.5rem, 5vw, 3.5rem);
 		text-align: center;
-		margin-bottom: 3em;
-		padding-bottom: 2em;
-		border-bottom: 1px solid var(--border-color);
 	}
 
-	.article-meta {
-		display: flex;
-		justify-content: center;
-		gap: 1em;
-		font-size: 0.9rem;
-		color: var(--text-muted);
-		margin-bottom: 1em;
+	.post-header .meta {
+		margin: 0 0 1.25rem;
 	}
 
-	.updated {
-		font-style: italic;
-	}
-
-	.article-header h1 {
-		font-size: 2.5rem;
-		margin-bottom: 0.5em;
-		line-height: 1.2;
+	.post-header h1 {
+		margin: 0;
+		padding-bottom: 0.08em;
 	}
 
 	.description {
-		font-size: 1.1rem;
-		color: var(--text-secondary);
-		max-width: 600px;
-		margin: 0 auto;
+		max-width: 44rem;
+		margin: 1.25rem auto 2rem;
 	}
 
-	.article-content {
-		color: var(--text-secondary);
-		line-height: 1.8;
+	.post-hero {
+		max-width: 64rem;
+		margin: 0 auto clamp(2.5rem, 6vw, 4.5rem);
 	}
 
-	.article-content :global(h2) {
-		color: var(--text-primary);
-		margin-top: 2em;
-		margin-bottom: 0.75em;
-		padding-bottom: 0.5em;
-		border-bottom: 1px solid var(--border-color);
-	}
-
-	.article-content :global(h3),
-	.article-content :global(h4) {
-		color: var(--text-primary);
-		margin-top: 1.5em;
-		margin-bottom: 0.5em;
-	}
-
-	.article-content :global(p) {
-		margin-bottom: 1.5em;
-	}
-
-	.article-content :global(a) {
-		color: var(--accent-cyan);
-	}
-
-	.article-content :global(a:hover) {
-		color: var(--accent-purple);
-	}
-
-	.article-content :global(ul),
-	.article-content :global(ol) {
-		margin-bottom: 1.5em;
-		padding-left: 1.5em;
-	}
-
-	.article-content :global(li) {
-		margin-bottom: 0.5em;
-	}
-
-	.article-content :global(blockquote) {
-		margin: 2em 0;
-		padding: 1em 1.5em;
-		background: var(--bg-secondary);
-		border-left: 4px solid var(--accent-cyan);
-		border-radius: 0 8px 8px 0;
-	}
-
-	.article-content :global(pre) {
-		margin: 2em 0;
-		position: relative;
+	.post-hero :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
 	}
 
 	.article-content :global(.copy-code-button) {
 		position: absolute;
-		top: 0.75em;
-		right: 0.75em;
-		padding: 0.35em 0.85em;
-		font-size: 0.8rem;
-		font-family: inherit;
-		color: var(--text-secondary);
-		background: var(--bg-tertiary);
-		border: 1px solid var(--border-color);
-		border-radius: 6px;
+		top: 0.6rem;
+		right: 0.6rem;
+		min-height: 30px;
+		padding: 0 0.7rem;
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		font-weight: 500;
+		color: var(--color-fg-muted);
+		background: var(--gradient-glass);
+		border: 1px solid var(--color-glass-border);
+		border-radius: var(--radius-sm);
 		cursor: pointer;
-		transition: color var(--transition-fast);
+		opacity: 0;
+		transition:
+			opacity var(--dur) var(--ease-out),
+			color var(--dur) var(--ease-out);
+	}
+
+	.article-content :global(pre:hover .copy-code-button),
+	.article-content :global(.copy-code-button:focus-visible) {
+		opacity: 1;
 	}
 
 	.article-content :global(.copy-code-button:hover) {
-		color: var(--accent-cyan);
+		color: var(--color-fg);
 	}
 
-	.article-content :global(img) {
-		border-radius: 12px;
-		margin: 2em 0;
-	}
-
-	.article-content :global(table) {
-		display: block;
-		width: 100%;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-		margin: 2em 0;
-		border-collapse: collapse;
-	}
-
-	.article-content :global(th),
-	.article-content :global(td) {
-		padding: 0.75em 1em;
-		border-bottom: 1px solid var(--border-color);
-		text-align: left;
-		min-width: 120px;
-	}
-
-	.article-content :global(th) {
-		color: var(--text-primary);
-		font-weight: 600;
-		background: var(--bg-secondary);
+	@media (hover: none) {
+		.article-content :global(.copy-code-button) {
+			opacity: 1;
+		}
 	}
 
 	.post-categories {
-		margin: 3em 0;
-		padding-top: 2em;
-		border-top: 1px solid var(--border-color);
-	}
-
-	.post-categories h4 {
-		margin-bottom: 1em;
-		color: var(--text-secondary);
-		font-size: 1.1rem;
-	}
-
-	.category-badges {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75em;
+		justify-content: center;
+		gap: 0.5rem;
+		max-width: var(--prose);
+		margin: clamp(3rem, 6vw, 4rem) auto 0;
+		padding-top: 2rem;
+		border-top: 1px solid var(--color-border);
 	}
 
-	.back-link {
-		padding: 3em 0;
-		text-align: center;
-	}
-
-	.back-link a {
-		color: var(--accent-cyan);
-		font-weight: 500;
-		transition: color var(--transition-fast);
-	}
-
-	.back-link a:hover {
-		color: var(--accent-purple);
-	}
-
-	@media (max-width: 640px) {
-		.article-header h1 {
-			font-size: 1.75rem;
-		}
-
-		.article-meta {
-			flex-direction: column;
-			gap: 0.25em;
-		}
-
-		.article-content :global(pre) {
-			padding: 1em;
-		}
+	.comments {
+		max-width: var(--prose);
+		margin: 0 auto;
 	}
 </style>

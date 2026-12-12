@@ -1,0 +1,36 @@
+---
+// Closing call-to-action panel: h2, one sentence, one primary button.
+import Icon from './Icon.astro';
+
+interface Props {
+	title: string;
+	text: string;
+	label: string;
+	href: string;
+	icon?: 'github' | 'mail';
+}
+
+const { title, text, label, href, icon } = Astro.props;
+const external = href.startsWith('http');
+---
+
+<section class="panel cta">
+	<h2>{title}</h2>
+	<p>{text}</p>
+	<a href={href} class="btn" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+		{icon && <Icon name={icon} size={16} />}
+		{label}
+	</a>
+</section>
+
+<style>
+	.cta {
+		margin-top: var(--space-section);
+		text-align: center;
+	}
+
+	.cta p {
+		max-width: 44ch;
+		margin: 0 auto 1.75rem;
+	}
+</style>

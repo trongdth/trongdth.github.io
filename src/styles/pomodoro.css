@@ -47,7 +47,7 @@
 .pomo-tab-btn.active {
   color: var(--text-primary);
   background: var(--bg-tertiary);
-  box-shadow: 0 0 12px rgba(6, 182, 212, 0.15);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
 }
 
 /* ===== TIMER SECTION ===== */
@@ -88,7 +88,7 @@
 .session-tab.active {
   background: var(--bg-tertiary);
   color: var(--accent-cyan);
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.15);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
 }
 
 .session-tab.active.break-tab {
@@ -171,7 +171,7 @@
 .pomo-dot.filled {
   background: var(--accent-cyan);
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 6px rgba(6, 182, 212, 0.4);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
 }
 
 /* Timer controls */
@@ -206,7 +206,7 @@
 .btn-icon:hover {
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
 /* Pulse animation */
@@ -294,7 +294,7 @@
 .setting-input:focus {
   outline: none;
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
 /* Toggle switch */
@@ -382,7 +382,7 @@
 .task-input-row input:focus {
   outline: none;
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
 .task-input-row input::placeholder {
@@ -419,7 +419,7 @@
 
 .task-item.active-task {
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 12px rgba(6, 182, 212, 0.1);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
   border-left: 3px solid var(--accent-cyan);
 }
 
@@ -467,7 +467,7 @@
   border-radius: 4px;
   padding: 0.2em 0.5em;
   min-width: 0;
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
   outline: none;
 }
 
@@ -755,9 +755,9 @@
   transition: background 200ms ease;
 }
 
-.heatmap-cell.level-1 { background: rgba(6, 182, 212, 0.2); }
-.heatmap-cell.level-2 { background: rgba(6, 182, 212, 0.4); }
-.heatmap-cell.level-3 { background: rgba(6, 182, 212, 0.65); }
+.heatmap-cell.level-1 { background: rgba(255, 255, 255, 0.2); }
+.heatmap-cell.level-2 { background: rgba(255, 255, 255, 0.4); }
+.heatmap-cell.level-3 { background: rgba(255, 255, 255, 0.65); }
 .heatmap-cell.level-4 { background: var(--accent-cyan); }
 
 .heatmap-cell.future { opacity: 0.3; }
@@ -962,7 +962,7 @@
 
 .task-input-group:focus-within {
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 12px rgba(6, 182, 212, 0.15);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
 }
 
 .task-input-group input {
@@ -1005,18 +1005,18 @@
 }
 
 .add-task-btn {
-  background: linear-gradient(135deg, #06b6d4, #8b5cf6) !important;
+  background: var(--color-fg) !important;
   border: none !important;
-  color: white !important;
+  color: var(--color-bg) !important;
   font-weight: 600 !important;
   padding: 0 1.5em !important;
   border-radius: 10px !important;
-  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
 }
 
 .add-task-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(6, 182, 212, 0.3);
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.3);
 }
 
 /* Legend */
@@ -1059,10 +1059,10 @@
   align-items: center;
   gap: 0.4em;
   padding: 0.5em 1em;
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(6, 182, 212, 0.15));
-  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15));
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 8px;
-  color: var(--accent-purple, #a855f7);
+  color: var(--accent-purple);
   font-family: inherit;
   font-size: 0.85rem;
   font-weight: 500;
@@ -1071,10 +1071,10 @@
 }
 
 .prioritize-btn:hover {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(6, 182, 212, 0.25));
-  border-color: rgba(168, 85, 247, 0.5);
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.2);
-  color: #c084fc;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25));
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
+  color: var(--color-fg);
 }
 
 /* ===== PRIORITIZE MODAL ===== */
@@ -1312,7 +1312,7 @@
 }
 
 .matrix-task-chip.active-chip {
-  box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
   border-color: var(--accent-cyan);
 }
 
@@ -1352,14 +1352,14 @@
 }
 
 .prioritize-apply-btn {
-  background: linear-gradient(135deg, #a855f7, #06b6d4) !important;
+  background: var(--color-fg) !important;
   border-color: transparent !important;
-  color: #fff !important;
+  color: var(--color-bg) !important;
   font-weight: 600;
 }
 
 .prioritize-apply-btn:hover {
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
 }
 
 /* ===== RESPONSIVE — Modal ===== */
@@ -1554,7 +1554,7 @@
 .task-expand-btn:hover {
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
-  background: rgba(6, 182, 212, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .task-expand-btn.subtle {
@@ -1670,7 +1670,7 @@
 
 .task-detail-edit-btn:hover {
   color: var(--accent-cyan);
-  background: rgba(6, 182, 212, 0.1);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .task-detail-desc-text {
@@ -1718,7 +1718,7 @@
 .task-detail-textarea:focus {
   outline: none;
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 12px rgba(6, 182, 212, 0.15);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.15);
 }
 
 .task-detail-textarea::placeholder {
@@ -1780,7 +1780,7 @@
 }
 
 .task-detail-tab.active .task-detail-tab-count {
-  background: rgba(6, 182, 212, 0.15);
+  background: rgba(255, 255, 255, 0.15);
   color: var(--accent-cyan);
 }
 
@@ -1819,7 +1819,7 @@
 .task-detail-todo-input-row input:focus {
   outline: none;
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
 .task-detail-todo-input-row input::placeholder {
@@ -1923,7 +1923,7 @@
 .task-detail-comment-input-row input:focus {
   outline: none;
   border-color: var(--accent-cyan);
-  box-shadow: 0 0 8px rgba(6, 182, 212, 0.2);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
 .task-detail-comment-input-row input::placeholder {

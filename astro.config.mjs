@@ -13,6 +13,11 @@ export default defineConfig({
 
   integrations: [mdx(), sitemap(), react()],
 
+  // Near-monochrome syntax theme to match the site (see UI.md)
+  markdown: {
+    shikiConfig: { theme: "vesper" },
+  },
+
   // Output static files for GitHub Pages
   output: "static",
 

@@ -1,0 +1,43 @@
+---
+// Opening block for inner pages: serif h1 + one muted line. One per page.
+interface Props {
+	title: string;
+	description?: string;
+	align?: 'left' | 'center';
+}
+
+const { title, description, align = 'left' } = Astro.props;
+---
+
+<header class:list={['page-header', align]}>
+	<h1 class="headline-gradient rise">{title}</h1>
+	{description && <p class="rise">{description}</p>}
+	<slot />
+</header>
+
+<style>
+	.page-header {
+		padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 4vw, 3rem);
+	}
+
+	.page-header h1 {
+		margin: 0;
+		padding-bottom: 0.08em;
+	}
+
+	.page-header p {
+		margin: 1rem 0 0;
+		max-width: 52ch;
+		font-size: var(--text-body);
+		color: var(--color-fg-muted);
+		animation-delay: 80ms;
+	}
+
+	.center {
+		text-align: center;
+	}
+
+	.center p {
+		margin-inline: auto;
+	}
+</style>

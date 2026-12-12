@@ -1,14 +1,14 @@
 # Trong Dinh - Personal Portfolio & Blog
 
-A modern, dark-themed developer portfolio and blog built with [Astro](https://astro.build).
+A monochrome, Resend-inspired developer portfolio and blog built with [Astro](https://astro.build). Design rules live in [UI.md](UI.md).
 
-![Dark Techy Theme](https://img.shields.io/badge/theme-dark%20techy-0a0a0f?style=flat-square)
+![Monochrome theme](https://img.shields.io/badge/theme-monochrome-000000?style=flat-square)
 ![Built with Astro](https://img.shields.io/badge/built%20with-Astro-ff5d01?style=flat-square&logo=astro)
 ![License MIT](https://img.shields.io/badge/license-MIT-06b6d4?style=flat-square)
 
 ## ✨ Features
 
-- 🌙 **Dark Techy Theme** - Cyan/purple accents with glowing effects
+- 🌙 **Monochrome theme** - Black stage, serif display type, hairlines and soft light (see `UI.md`)
 - 📝 **Markdown Blog** - Write posts in Markdown/MDX
 - 💼 **Projects Showcase** - Display your work with tech tags
 - ⚡ **Lightning Fast** - Static site, zero JavaScript by default

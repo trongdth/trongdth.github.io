@@ -1,0 +1,38 @@
+---
+import { BLOG_CATEGORIES, BLOG_CATEGORY_LABELS, type BlogCategory } from '../consts';
+
+interface Props {
+	active?: BlogCategory | 'ALL';
+}
+
+const { active = 'ALL' } = Astro.props;
+const items = [
+	{ href: '/blog', label: 'All', key: 'ALL' },
+	...BLOG_CATEGORIES.map((c) => ({ href: `/blog/category/${c}`, label: BLOG_CATEGORY_LABELS[c], key: c })),
+];
+---
+
+<nav class="category-filter" aria-label="Blog categories">
+	{items.map((item) => (
+		<a href={item.href} class="pill" aria-current={item.key === active ? 'page' : undefined}>
+			{item.label}
+		</a>
+	))}
+</nav>
+
+<style>
+	.category-filter {
+		display: flex;
+		gap: 0.5rem;
+		margin-bottom: clamp(2rem, 4vw, 3rem);
+		overflow-x: auto;
+		scrollbar-width: none;
+		/* let pills scroll edge to edge on small screens */
+		margin-inline: calc(-1 * var(--gutter));
+		padding-inline: var(--gutter);
+	}
+
+	.category-filter::-webkit-scrollbar {
+		display: none;
+	}
+</style>

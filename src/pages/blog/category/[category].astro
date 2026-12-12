@@ -1,14 +1,15 @@
 ---
 import BaseHead from '../../../components/BaseHead.astro';
-import BlogPlaceholder from '../../../components/BlogPlaceholder.astro';
 import Footer from '../../../components/Footer.astro';
 import Header from '../../../components/Header.astro';
 import SubscribeForm from '../../../components/SubscribeForm.astro';
-import CategorySidebar from '../../../components/CategorySidebar.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import CategoryFilter from '../../../components/CategoryFilter.astro';
+import PostGrid from '../../../components/PostGrid.astro';
 import SchemaOrg from '../../../components/SchemaOrg.astro';
 import { SITE_TITLE } from '../../../consts';
 import { getCollection } from 'astro:content';
-import { BLOG_CATEGORIES, type BlogCategory } from '../../../consts';
+import { BLOG_CATEGORIES, BLOG_CATEGORY_LABELS, type BlogCategory } from '../../../consts';
 import { buildBreadcrumbSchema, buildCollectionPageSchema } from '../../../lib/schema-helpers';
 
 export async function getStaticPaths() {
@@ -28,11 +29,12 @@ export async function getStaticPaths() {
 
 const { category } = Astro.params;
 const { posts } = Astro.props;
+const label = BLOG_CATEGORY_LABELS[category as BlogCategory];
 
 const breadcrumbSchema = buildBreadcrumbSchema([
 	{ name: 'Home', url: 'https://code4food.work' },
 	{ name: 'Blog', url: 'https://code4food.work/blog' },
-	{ name: category as string, url: `https://code4food.work/blog/category/${category}` },
+	{ name: label, url: `https://code4food.work/blog/category/${category}` },
 ]);
 const collectionSchema = buildCollectionPageSchema();
 ---
@@ -40,234 +42,18 @@ const collectionSchema = buildCollectionPageSchema();
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={`${category} | Blog | ${SITE_TITLE}`} description={`Articles about ${category}`} />
+		<BaseHead title={`${label} | Blog | ${SITE_TITLE}`} description={`Articles about ${label}`} />
 		<SchemaOrg schema={breadcrumbSchema} />
 		<SchemaOrg schema={collectionSchema} />
 	</head>
 	<body>
 		<Header />
 		<main>
-			<section class="page-hero">
-				<h1>{category}</h1>
-				<p class="page-description">
-					Articles categorized as {category}.
-				</p>
-			</section>
-
-			<section class="blog-container">
-				<div class="posts-column">
-					{posts.length > 0 ? (
-						<ul class="posts-list">
-							{posts.map((post) => (
-								<li>
-									<a href={`/blog/${post.id}/`} class="post-item card">
-										{post.data.heroImage ? (
-											<img 
-												src={typeof post.data.heroImage === 'string' ? post.data.heroImage : post.data.heroImage.src} 
-												alt={post.data.title} 
-												class="post-image"
-												width="200"
-												height="120"
-											/>
-										) : (
-											<BlogPlaceholder title={post.data.title} variant="thumbnail" />
-										)}
-										<div class="post-content">
-											<time class="post-date">
-												{post.data.pubDate.toLocaleDateString('en-US', { 
-													year: 'numeric', 
-													month: 'long', 
-													day: 'numeric' 
-												})}
-											</time>
-											<h2 class="post-title">{post.data.title}</h2>
-											<p class="post-excerpt">{post.data.description}</p>
-											<span class="read-more">Read article →</span>
-										</div>
-									</a>
-								</li>
-							))}
-						</ul>
-					) : (
-						<div class="empty-state">
-							<p>No articles found in this category yet.</p>
-						</div>
-					)}
-				</div>
-				<div class="sidebar-column">
-					<CategorySidebar activeCategory={category as BlogCategory} />
-				</div>
-			</section>
-
-			<section class="subscribe-section">
-				<SubscribeForm />
-			</section>
+			<PageHeader title={label} description={`Posts filed under ${label}.`} />
+			<CategoryFilter active={category as BlogCategory} />
+			<PostGrid posts={posts} />
+			<SubscribeForm />
 		</main>
 		<Footer />
 	</body>
 </html>
-
-<style>
-	.page-hero {
-		text-align: center;
-		padding: 4em 0 2em;
-	}
-
-	.page-hero h1 {
-		font-size: 3rem;
-		margin-bottom: 0.5em;
-	}
-
-	.page-description {
-		font-size: 1.1rem;
-		color: var(--text-secondary);
-		max-width: 500px;
-		margin: 0 auto;
-	}
-
-	.blog-container {
-		display: grid;
-		grid-template-columns: 4fr 1fr;
-		gap: 1.5em;
-		padding: 2em 0 4em;
-		align-items: start;
-	}
-
-	.posts-column {
-		min-width: 0;
-	}
-
-	.sidebar-column {
-		position: sticky;
-		top: 100px;
-	}
-
-	.posts-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 1.5em;
-	}
-
-	.post-item {
-		display: flex;
-		gap: 1.5em;
-		padding: 1.5em;
-		text-decoration: none;
-		color: inherit;
-	}
-
-	.post-image {
-		flex-shrink: 0;
-		width: 200px;
-		height: 120px;
-		object-fit: cover;
-		border-radius: 8px;
-	}
-
-	.post-content {
-		flex: 1;
-		display: flex;
-		flex-direction: column;
-	}
-
-	.post-date {
-		font-size: 0.85rem;
-		color: var(--text-muted);
-		margin-bottom: 0.5em;
-	}
-
-	.post-title {
-		font-size: 1.5rem;
-		margin: 0 0 0.5em 0;
-		color: var(--text-primary);
-		transition: color var(--transition-fast);
-	}
-
-	.post-item:hover .post-title {
-		color: var(--accent-cyan);
-	}
-
-	.post-excerpt {
-		flex: 1;
-		font-size: 0.95rem;
-		color: var(--text-secondary);
-		margin: 0 0 1em 0;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
-	}
-
-	.read-more {
-		color: var(--accent-cyan);
-		font-weight: 500;
-		font-size: 0.9rem;
-	}
-
-	.empty-state {
-		text-align: center;
-		padding: 4em 2em;
-		background: var(--bg-card);
-		border-radius: 12px;
-		border: 1px dashed var(--border-color);
-		color: var(--text-secondary);
-	}
-
-	/* Responsive - Standardized breakpoints: 640px (mobile), 768px (tablet), 1024px (desktop) */
-	@media (max-width: 1024px) {
-		.blog-container {
-			grid-template-columns: 1fr 250px;
-		}
-	}
-
-	@media (max-width: 768px) {
-		.blog-container {
-			grid-template-columns: 1fr;
-		}
-
-		.sidebar-column {
-			position: static;
-			order: -1;
-			margin-bottom: 2em;
-		}
-
-		.post-item {
-			flex-direction: column;
-		}
-
-		.post-image {
-			width: 100%;
-			height: 200px;
-		}
-	}
-
-	@media (max-width: 640px) {
-		.page-hero {
-			padding: 2em 0 1em;
-		}
-
-		.page-hero h1 {
-			font-size: 1.75rem;
-		}
-
-		.post-item {
-			padding: 1em;
-			gap: 1em;
-		}
-
-		.post-image {
-			height: 160px;
-		}
-
-		.post-title {
-			font-size: 1.1rem;
-		}
-
-		.post-excerpt {
-			font-size: 0.9rem;
-		}
-	}
-</style>
