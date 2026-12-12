@@ -20,7 +20,7 @@ export function buildPersonSchema() {
     image: AUTHOR_IMAGE,
     jobTitle: 'CTO & Technology Leader',
     description:
-      'Solution Architect & Engineering Leader with 16+ years in software and 7+ years in Web3.',
+      'Solution Architect & Engineering Leader, in software since 2007 and Web3 since 2017.',
     knowsAbout: [
       'Software Engineering',
       'System Architecture',
