@@ -168,7 +168,7 @@ const skills = [
 
 			/* Roles */
 			.role + .role {
-				margin-top: 16px;
+				margin-top: 22px;
 			}
 			.role-head {
 				display: flex;
@@ -197,12 +197,16 @@ const skills = [
 				color: var(--ink-subtle);
 			}
 			.points {
-				margin: 4px 0 0;
-				padding-left: 1.1em;
+				margin: 6px 0 0;
+				padding-left: 1.25em;
 				color: var(--ink-muted);
 			}
 			.points li {
-				margin: 0 0 2px;
+				margin: 0;
+				padding-left: 0.25em;
+			}
+			.points li + li {
+				margin-top: 6px;
 			}
 			.points li::marker {
 				color: var(--ink-subtle);
@@ -212,7 +216,7 @@ const skills = [
 			.skills {
 				display: grid;
 				grid-template-columns: max-content 1fr;
-				gap: 4px 1.25rem;
+				gap: 8px 1.25rem;
 				margin: 0;
 				color: var(--ink-muted);
 			}
@@ -273,7 +277,7 @@ const skills = [
 					row-gap: 0;
 				}
 				.skills div + div dt {
-					margin-top: 4px;
+					margin-top: 8px;
 				}
 			}
 		</style>
