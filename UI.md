@@ -115,7 +115,7 @@ Make hierarchy with weight and color, not with a fourth size. Never set text bel
 | Class | Purpose |
 |---|---|
 | `.btn` | The primary button: white fill, black text. Use **one per section**. |
-| `.btn-glass` | The secondary button. `.btn-outline` is an alias for it. |
+| `.btn-glass` | The secondary button. |
 | `.link` | A standalone underlined text link. |
 | `.pill` | **Interactive** filter link only. Mark the active one with `aria-current="page"`. Never use it as a decorative tag. |
 | `.panel`, `.grain` | See [Surfaces](#surfaces). |
@@ -125,7 +125,7 @@ Make hierarchy with weight and color, not with a fourth size. Never set text bel
 | `.meta` | Small, subtle, tabular-nums text for dates and categories. |
 | `.rise` | Entrance animation (see [Motion](#motion)). |
 | `.sr-only` | Visually hidden text for screen readers. |
-| `.card`, `.tag` | **Islands only.** New pages use ruled lists and plain meta text instead. |
+| `.card` | **Islands only.** New pages use ruled lists and plain meta text instead. |
 
 **Astro components** (`src/components/`). Reuse these before writing new markup:
 

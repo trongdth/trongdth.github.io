@@ -88,16 +88,11 @@
   --accent-cyan: var(--color-fg);
   --accent-purple: var(--color-fg-muted);
   --accent-gradient: var(--gradient-headline);
-  --glow-cyan: 0 0 0 1px var(--color-hairline);
-  --glow-purple: 0 0 0 1px var(--color-hairline);
   --border-color: var(--color-border);
   --border-glow: var(--color-hairline);
   --transition-fast: var(--dur) var(--ease-out);
   --transition-normal: var(--dur-slow) var(--ease-out);
-  --shadow-sm: none;
-  --shadow-md: none;
   --shadow-lg: none;
-  --shadow-card: none;
 }
 
 /* Base */
@@ -347,8 +342,7 @@ blockquote {
 
 /* Buttons */
 .btn,
-.btn-glass,
-.btn-outline {
+.btn-glass {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -382,8 +376,7 @@ blockquote {
   box-shadow: var(--glow-soft);
 }
 
-.btn-glass,
-.btn-outline {
+.btn-glass {
   color: var(--color-fg);
   background: var(--gradient-glass);
   border: 1px solid var(--color-glass-border);
@@ -391,8 +384,7 @@ blockquote {
   backdrop-filter: blur(25px);
 }
 
-.btn-glass:hover,
-.btn-outline:hover {
+.btn-glass:hover {
   color: var(--color-fg);
   border-color: var(--color-hairline);
   box-shadow: var(--glow-soft);
@@ -443,8 +435,7 @@ blockquote {
   border-color: var(--color-hairline);
 }
 
-.pill[aria-current="page"],
-.pill.is-active {
+.pill[aria-current="page"] {
   color: var(--color-bg);
   background: var(--color-fg);
   border-color: var(--color-fg);
@@ -484,17 +475,6 @@ blockquote {
 
 .card:hover {
   border-color: var(--color-hairline);
-}
-
-/* Non-interactive label (islands only). */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2em 0.7em;
-  font-size: var(--text-sm);
-  color: var(--color-fg-muted);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
 }
 
 /* Section heading row: h2 on the left, a text link on the right. */
