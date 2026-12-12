@@ -179,9 +179,9 @@ export default function Analytics({ history, tasks, onExport, onApplyImport, onC
         <div className="heatmap-legend">
           <span>Less</span>
           <div className="heatmap-legend-cell" style={{ background: 'var(--bg-tertiary)' }} />
-          <div className="heatmap-legend-cell level-1" style={{ background: 'rgba(6,182,212,0.2)' }} />
-          <div className="heatmap-legend-cell level-2" style={{ background: 'rgba(6,182,212,0.4)' }} />
-          <div className="heatmap-legend-cell level-3" style={{ background: 'rgba(6,182,212,0.65)' }} />
+          <div className="heatmap-legend-cell level-1" style={{ background: 'rgba(255, 255, 255,0.2)' }} />
+          <div className="heatmap-legend-cell level-2" style={{ background: 'rgba(255, 255, 255,0.4)' }} />
+          <div className="heatmap-legend-cell level-3" style={{ background: 'rgba(255, 255, 255,0.65)' }} />
           <div className="heatmap-legend-cell level-4" style={{ background: 'var(--accent-cyan)' }} />
           <span>More</span>
         </div>
@@ -247,7 +247,7 @@ export default function Analytics({ history, tasks, onExport, onApplyImport, onC
               This will permanently delete all your focus history and streak data. This action cannot be undone.
             </p>
             <div className="prioritize-actions" style={{ gap: '0.75em' }}>
-              <button className="btn" onClick={() => setShowClearConfirm(false)} style={{ background: 'var(--bg-tertiary)', flex: 1 }}>
+              <button className="btn-glass" onClick={() => setShowClearConfirm(false)} style={{ flex: 1 }}>
                 Cancel
               </button>
               <button
@@ -273,7 +273,7 @@ export default function Analytics({ history, tasks, onExport, onApplyImport, onC
               This will replace ALL current data (settings, tasks, history). Export first if needed.
             </p>
             <div className="prioritize-actions" style={{ gap: '0.75em' }}>
-              <button className="btn" onClick={() => setPendingImport(null)} style={{ background: 'var(--bg-tertiary)', flex: 1 }}>
+              <button className="btn-glass" onClick={() => setPendingImport(null)} style={{ flex: 1 }}>
                 Cancel
               </button>
               <button

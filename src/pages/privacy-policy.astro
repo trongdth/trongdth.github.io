@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
@@ -9,54 +10,15 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 <html lang="en">
 	<head>
 		<BaseHead title={`Privacy Policy | ${SITE_TITLE}`} description="Privacy Policy for Trong Dinh's Portfolio and Blog" />
-		<style>
-			.privacy-content {
-				max-width: 800px;
-				margin: 0 auto;
-				padding: 4em 1em;
-				color: var(--text-secondary);
-				line-height: 1.8;
-			}
-			.privacy-content h1 {
-				font-size: 2.5em;
-				color: var(--text-primary);
-				margin-bottom: 0.5em;
-			}
-			.privacy-content .last-updated {
-				font-style: italic;
-				color: var(--text-muted);
-				margin-bottom: 2em;
-			}
-			.privacy-content h2 {
-				color: var(--text-primary);
-				margin-top: 1.5em;
-				margin-bottom: 0.5em;
-			}
-			.privacy-content p {
-				margin-bottom: 1em;
-			}
-			.privacy-content ul {
-				margin-bottom: 1em;
-				padding-left: 1.5em;
-			}
-			.privacy-content li {
-				margin-bottom: 0.5em;
-			}
-			.privacy-content a {
-				color: var(--accent-cyan);
-				text-decoration: none;
-			}
-			.privacy-content a:hover {
-				text-decoration: underline;
-			}
-		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<article class="privacy-content">
-				<h1>Privacy Policy</h1>
-				<p class="last-updated">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+			<PageHeader
+				title="Privacy policy"
+				description={`Last updated: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`}
+			/>
+			<article class="prose privacy">
 
 				<p>This Privacy Policy describes how your personal information is collected, used, and shared when you visit my website.</p>
 
@@ -84,3 +46,15 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.privacy {
+		margin-inline: 0;
+		padding-top: clamp(2rem, 4vw, 3rem);
+		border-top: 1px solid var(--color-border);
+	}
+
+	.privacy > p:first-child {
+		margin-top: 0;
+	}
+</style>

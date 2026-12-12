@@ -26,7 +26,7 @@ export default function DeleteConfirmModal({ isOpen, onClose, onConfirm, taskTit
           Are you sure you want to delete "<strong>{taskTitle}</strong>"? This action cannot be undone.
         </p>
         <div className="prioritize-actions" style={{ gap: '0.75em' }}>
-          <button className="btn" onClick={onClose} style={{ background: 'var(--bg-tertiary)', flex: 1 }}>
+          <button className="btn-glass" onClick={onClose} style={{ flex: 1 }}>
             Cancel
           </button>
           <button 

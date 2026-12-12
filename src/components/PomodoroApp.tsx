@@ -305,8 +305,8 @@ export default function PomodoroApp() {
             <svg className="timer-ring-svg" viewBox="0 0 260 260">
               <defs>
                 <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#06b6d4" />
-                  <stop offset="100%" stopColor="#a855f7" />
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0.5" />
                 </linearGradient>
               </defs>
               <circle className="timer-ring-bg" cx="130" cy="130" r="120" />
