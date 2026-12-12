@@ -8,7 +8,7 @@ import { SOCIAL_LINKS } from '../consts';
 const SITE_URL = 'https://code4food.work';
 const SITE_NAME = 'Code4Food';
 const AUTHOR_NAME = 'Trong Dinh';
-const AUTHOR_IMAGE = `${SITE_URL}/assets/avatar.jpg`;
+const AUTHOR_IMAGE = `${SITE_URL}/avatar.jpg`;
 
 // ─── Person (Author) ───────────────────────────────────────────────
 export function buildPersonSchema() {
