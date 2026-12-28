@@ -54,6 +54,28 @@ const breadcrumbSchema = buildBreadcrumbSchema([{ name: 'Home', url: 'https://co
 		<main>
 			<AdPlaceholder format="leaderboard" label="Ad slot: after hero" />
 
+			<section class="section" aria-labelledby="now-title">
+				<div class="section-head">
+					<h2 id="now-title">Right now</h2>
+				</div>
+
+				<ul class="now-list">
+					<li>
+						Building <a class="link" href="https://morphiabuild.com" target="_blank" rel="noopener noreferrer">Morphia</a>:
+						AI agents that join a team's projects like teammates, each with a role.
+					</li>
+					<li>Leading 17+ engineers. People write the spec and approve, agents build and review.</li>
+					<li>
+						A short note every week, and one fix to my AI workflow every two weeks,
+						with time and tokens before and after.
+					</li>
+					<li>
+						Building <a class="link" href="https://github.com/trongdth/myOKR" target="_blank" rel="noopener noreferrer">myOKR</a>
+						in the open.
+					</li>
+				</ul>
+			</section>
+
 			{featured && (
 				<section class="section" aria-labelledby="latest-title">
 					<div class="section-head">
@@ -179,17 +201,31 @@ const breadcrumbSchema = buildBreadcrumbSchema([{ name: 'Home', url: 'https://co
 		padding-top: var(--space-section);
 	}
 
-	/* Ruled list of recent posts under the featured card. */
+	/* Ruled lists: the Now block, and recent posts under the featured card. */
+	.now-list,
 	.post-rows {
 		list-style: none;
-		margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+		margin: 0;
 		padding: 0;
 		border-top: 1px solid var(--color-border);
 	}
 
+	.now-list {
+		max-width: var(--prose);
+	}
+
+	.post-rows {
+		margin-top: clamp(2.5rem, 5vw, 3.5rem);
+	}
+
+	.now-list li,
 	.post-rows li {
 		margin: 0;
 		border-bottom: 1px solid var(--color-border);
+	}
+
+	.now-list li {
+		padding: 1.15rem 0;
 	}
 
 	.post-rows a {

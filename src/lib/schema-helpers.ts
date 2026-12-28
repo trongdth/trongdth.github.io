@@ -3,7 +3,7 @@
  * All functions return plain objects ready for JSON.stringify().
  */
 
-import { SOCIAL_LINKS } from '../consts';
+import { SITE_DESCRIPTION, SOCIAL_LINKS } from '../consts';
 
 const SITE_URL = 'https://code4food.work';
 const SITE_NAME = 'Code4Food';
@@ -64,7 +64,7 @@ export function buildWebSiteSchema() {
     '@id': `${SITE_URL}/#website`,
     name: SITE_NAME,
     url: SITE_URL,
-    description: 'CTO | Developer Portfolio & Blog',
+    description: SITE_DESCRIPTION,
     publisher: { '@id': `${SITE_URL}/#organization` },
     author: { '@id': `${SITE_URL}/#person` },
     potentialAction: {

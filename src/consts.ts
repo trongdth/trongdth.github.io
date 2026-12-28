@@ -1,6 +1,7 @@
 // Site configuration for Trong Dinh's Portfolio
 export const SITE_TITLE = "Trong Dinh";
-export const SITE_DESCRIPTION = "CTO | Developer Portfolio & Blog";
+export const SITE_DESCRIPTION =
+  "CTO building with AI agents. Notes on my AI workflow, with numbers.";
 
 // Social links
 export const SOCIAL_LINKS = {
