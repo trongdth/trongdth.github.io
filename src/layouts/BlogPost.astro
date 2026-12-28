@@ -9,10 +9,9 @@ import Header from '../components/Header.astro';
 import SubscribeForm from '../components/SubscribeForm.astro';
 import AdPlaceholder from '../components/AdPlaceholder.astro';
 import SocialShare from '../components/SocialShare.astro';
-import Comments from '../components/Comments';
 import SchemaOrg from '../components/SchemaOrg.astro';
 import Icon from '../components/Icon.astro';
-import { BLOG_CATEGORY_LABELS, type BlogCategory } from '../consts';
+import { BLOG_CATEGORY_LABELS, SOCIAL_LINKS, type BlogCategory } from '../consts';
 import {
 	buildBlogPostingSchema,
 	buildBreadcrumbSchema,
@@ -115,9 +114,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 				)}
 
 				<SubscribeForm />
-				<div class="comments">
-					<Comments client:visible postId={Astro.url.pathname} />
-				</div>
+				<p class="discuss">
+					Comments or questions? Find me on
+					<a class="link" href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+					or <a class="link" href="mailto:trongdth@gmail.com">send me an email</a>.
+				</p>
 			</article>
 		</main>
 		<Footer />
@@ -239,8 +240,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 		border-top: 1px solid var(--color-border);
 	}
 
-	.comments {
+	.discuss {
 		max-width: var(--prose);
-		margin: 0 auto;
+		margin: 3rem auto 0;
+		text-align: center;
 	}
 </style>

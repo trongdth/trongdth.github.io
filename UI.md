@@ -125,7 +125,6 @@ Make hierarchy with weight and color, not with a fourth size. Never set text bel
 | `.meta` | Small, subtle, tabular-nums text for dates and categories. |
 | `.rise` | Entrance animation (see [Motion](#motion)). |
 | `.sr-only` | Visually hidden text for screen readers. |
-| `.card` | **Islands only.** New pages use ruled lists and plain meta text instead. |
 
 **Astro components** (`src/components/`). Reuse these before writing new markup:
 
@@ -165,7 +164,6 @@ Islands keep their own styling. Only touch them when the task is about them.
   - It defines global classes such as `.bar`. **Check new global class names against `pomodoro.css` before adding them.**
 - **Resume** (`src/pages/resume.astro`): a white A4 page built for printing, with its own palette.
 - **MarginTradingSimulator** (`src/components/MarginTradingSimulator.jsx`): a self-contained palette used inside one MDX post.
-- **Comments** (`Comments.tsx`): its inline styles use the legacy aliases.
 
 ## Checklist
 

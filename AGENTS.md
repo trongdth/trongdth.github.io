@@ -13,7 +13,6 @@ Before any visual change, read [`UI.md`](UI.md) and finish with its checklist. T
   - Pomodoro: `src/styles/pomodoro.css` and `src/components/pomodoro/`
   - Resume: a light A4 print page
   - `MarginTradingSimulator.jsx`
-  - `Comments.tsx`
 
   `pomodoro.css` loads global class names such as `.bar` on `/pomodoro`, which shares the site Header and Footer. Check for collisions before adding global or component classes.
 - **Blog posts** go in `src/content/blog/<slug>.md(x)`, with images in `src/assets/blog/<slug>/` referenced by a relative path. The schema is in `src/content.config.ts`. `categories` must use the enum values in `BLOG_CATEGORIES` (`src/consts.ts`); add a display label to `BLOG_CATEGORY_LABELS` alongside any new one. Category URLs use the enum value.
