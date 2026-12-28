@@ -1,16 +1,22 @@
 ---
-// Newsletter signup. Posts to a Google Apps Script that appends to a sheet.
+// Newsletter signup: a plain form post to Buttondown, which confirms each address by email.
+// Buttondown asks sites not to submit it with fetch.
 ---
 
 <section class="subscribe" aria-labelledby="subscribe-title">
 	<h2 id="subscribe-title">Subscribe to my blog</h2>
-	<p>Get the latest posts delivered right to your inbox (actually, just added to a spreadsheet for now!).</p>
-	<form id="subscribe-form">
+	<p>Get the latest posts delivered right to your inbox.</p>
+	<form
+		id="subscribe-form"
+		action="https://buttondown.com/api/emails/embed-subscribe/trongdth"
+		method="post"
+		target="_blank"
+	>
 		<label for="email" class="sr-only">Email address</label>
 		<input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
-		<button type="submit" id="submit-btn" class="btn">Subscribe</button>
+		<input type="hidden" name="embed" value="1" />
+		<button type="submit" class="btn">Subscribe</button>
 	</form>
-	<p id="form-message" class="message" role="status" hidden></p>
 </section>
 
 <style>
@@ -40,77 +46,9 @@
 		min-height: 44px;
 	}
 
-	.message {
-		margin-top: 1rem;
-		font-size: var(--text-sm);
-	}
-
-	.success {
-		color: var(--color-success);
-	}
-
-	.error {
-		color: var(--color-danger);
-	}
-
 	@media (max-width: 480px) {
 		#subscribe-form {
 			flex-direction: column;
 		}
 	}
 </style>
-
-<script>
-	// REPLACE THIS URL WITH YOUR GOOGLE APPS SCRIPT WEB APP URL
-	const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxLzS723KoXjJQ1_aK5UyEZ907N_17pnBaFA5D2WfXbS0vOw7SzZy8DvHLsk9UOSBMY/exec';
-
-	const form = document.getElementById('subscribe-form') as HTMLFormElement;
-	const msgEl = document.getElementById('form-message');
-	const btn = document.getElementById('submit-btn') as HTMLButtonElement;
-
-	if (form) {
-		form.addEventListener('submit', async (e) => {
-			e.preventDefault();
-
-			if (!SCRIPT_URL) {
-				showMessage('Please configure the Google Apps Script URL first.', 'error');
-				return;
-			}
-
-			btn.disabled = true;
-			btn.textContent = 'Submitting...';
-			
-			const formData = new FormData(form);
-			
-		try {
-			const response = await fetch(SCRIPT_URL, {
-				method: 'POST',
-				body: formData
-			});
-			
-			const data = await response.json();
-			
-			if (response.ok && data.result === 'success') {
-				showMessage('Thanks for subscribing!', 'success');
-				form.reset();
-			} else {
-				throw new Error(data.error || 'Network response was not ok.');
-			}
-		} catch (error: any) {
-				console.error('Error!', (error as Error).message);
-				showMessage('Something went wrong. Please try again.', 'error');
-			} finally {
-				btn.disabled = false;
-				btn.textContent = 'Subscribe';
-			}
-		});
-	}
-
-	function showMessage(text: string, type: 'success' | 'error') {
-		if (msgEl) {
-			msgEl.textContent = text;
-			msgEl.className = `message ${type}`;
-			msgEl.hidden = false;
-		}
-	}
-</script>

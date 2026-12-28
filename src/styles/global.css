@@ -390,13 +390,6 @@ blockquote {
   box-shadow: var(--glow-soft);
 }
 
-.btn:disabled,
-.btn-glass:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
 /* Text link with a thin underline. */
 .link {
   color: var(--color-fg);
